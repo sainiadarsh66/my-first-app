@@ -1,0 +1,57 @@
+.stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #1e1b4b 0%, #0b0a1a 70%);
+  perspective: 1000px;
+}
+
+.spinner {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: spin 8s linear infinite;
+}
+
+/* Every layer is the same text, pushed back a little further in Z,
+   so together they read as one solid, extruded block of letters. */
+.layer {
+  margin: 0;
+  font-size: clamp(2.5rem, 9vw, 7rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  line-height: 1;
+  transform: translateZ(calc(var(--i) * -2px));
+  color: hsl(260 60% calc(38% - var(--i) * 1.6%));
+}
+
+.layer:not(:first-child) {
+  position: absolute;
+  inset: 0;
+}
+
+.front {
+  background: linear-gradient(90deg, #f472b6, #a78bfa, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgb(167 139 250 / 0.45));
+}
+
+@keyframes spin {
+  from {
+    transform: rotateX(-12deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-12deg) rotateY(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+    transform: rotateX(-12deg) rotateY(-20deg);
+  }
+}
